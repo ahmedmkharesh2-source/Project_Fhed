@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="Css/Style.css" />
+    <title>رياضياتي - تطوير مهارات الرياضيات</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header-controls">
+        <div class="total-points">
+          <i class="fas fa-coins"></i>
+          <span id="totalPoints">0</span> نقاط إجمالية
+        </div>
+
+        <div class="control-buttons">
+          <button class="control-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+            <span>وضع الليل</span>
+          </button>
+          <button class="control-btn" id="languageToggle">
+            <i class="fas fa-language"></i>
+            <span>English</span>
+          </button>
+        </div>
+      </div>
+
+      <header>
+        <h1 id="mainTitle">رياضياتي - تطوير مهارات الرياضيات</h1>
+        <p id="mainDescription">
+          اختر أحد الأقسام لتبدأ رحلتك في تطوير مهاراتك الرياضية! كل قسم يحتوي
+          على 500 سؤال تبدأ سهلة وتزداد صعوبة تدريجياً. تعلم الرياضيات بطريقة
+          ممتعة وتفاعلية!
+        </p>
+      </header>
+
+      <div class="categories">
+        <!-- قسم الجمع -->
+        <div class="category addition" onclick="startGame('addition')">
+          <div class="points">+1 نقطة / -1 نقطة</div>
+          <div class="category-icon">
+            <i class="fas fa-plus-circle"></i>
+          </div>
+          <h3 id="additionTitle">الجمع</h3>
+          <p id="additionDesc">
+            تحديات في عمليات الجمع تبدأ بالأعداد الصغيرة وتصل إلى العمليات
+            المعقدة
+          </p>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="additionProgressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="progress-text">
+            <span id="additionProgress">0</span>/500 سؤال مكتمل
+          </div>
+        </div>
+
+        <!-- قسم الطرح -->
+        <div class="category subtraction" onclick="startGame('subtraction')">
+          <div class="points">+2 نقطة / -2 نقطة</div>
+          <div class="category-icon">
+            <i class="fas fa-minus-circle"></i>
+          </div>
+          <h3 id="subtractionTitle">الطرح</h3>
+          <p id="subtractionDesc">
+            تمارين طرح تبدأ بسيطة وتتطور إلى مسائل متقدمة مع أعداد سالبة
+          </p>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="subtractionProgressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="progress-text">
+            <span id="subtractionProgress">0</span>/500 سؤال مكتمل
+          </div>
+        </div>
+
+        <!-- قسم الضرب -->
+        <div
+          class="category multiplication"
+          onclick="startGame('multiplication')"
+        >
+          <div class="points">+3 نقطة / -3 نقطة</div>
+          <div class="category-icon">
+            <i class="fas fa-times-circle"></i>
+          </div>
+          <h3 id="multiplicationTitle">الضرب</h3>
+          <p id="multiplicationDesc">
+            تدريبات الضرب من الأساسيات وحتى الضرب في أعداد كبيرة وكسور
+          </p>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="multiplicationProgressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="progress-text">
+            <span id="multiplicationProgress">0</span>/500 سؤال مكتمل
+          </div>
+        </div>
+
+        <!-- قسم القسمة -->
+        <div class="category division" onclick="startGame('division')">
+          <div class="points">+5 نقطة / -5 نقطة</div>
+          <div class="category-icon">
+            <i class="fas fa-divide"></i>
+          </div>
+          <h3 id="divisionTitle">القسمة</h3>
+          <p id="divisionDesc">
+            تمارين قسمة تبدأ بقسمة بسيطة وتتقدم إلى قسمة طويلة وكسور
+          </p>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="divisionProgressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="progress-text">
+            <span id="divisionProgress">0</span>/500 سؤال مكتمل
+          </div>
+        </div>
+
+        <!-- قسم المتغيرات -->
+        <div class="category variables" onclick="startGame('variables')">
+          <div class="points">+6 نقطة / -6 نقطة</div>
+          <div class="category-icon">
+            <i class="fas fa-variable"></i>
+          </div>
+          <h3 id="variablesTitle">المتغيرات</h3>
+          <p id="variablesDesc">
+            حل معادلات بمتغير واحد، من المعادلات البسيطة إلى المعقدة
+          </p>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="variablesProgressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="progress-text">
+            <span id="variablesProgress">0</span>/500 سؤال مكتمل
+          </div>
+        </div>
+
+        <!-- قسم المختلط -->
+        <div class="category mixed" onclick="startGame('mixed')">
+          <div class="points">+10 نقطة / -10 نقطة</div>
+          <div class="category-icon">
+            <i class="fas fa-random"></i>
+          </div>
+          <h3 id="mixedTitle">المختلط</h3>
+          <p id="mixedDesc">
+            أسئلة متعددة العمليات تجمع بين الجمع والطرح والضرب والقسمة
+            والمتغيرات
+          </p>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="mixedProgressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="progress-text">
+            <span id="mixedProgress">0</span>/500 سؤال مكتمل
+          </div>
+        </div>
+      </div>
+
+      <!-- واجهة اللعبة (ستظهر عند اختيار قسم) -->
+      <div id="gameContainer" class="game-container">
+        <!-- عنصر جديد لعرض تغيير النقاط -->
+        <div id="pointsChange" class="points-change"></div>
+
+        <div class="game-header">
+          <div class="game-title">
+            <i id="gameIcon"></i>
+            <h2 id="gameName">اسم اللعبة</h2>
+          </div>
+
+          <div class="game-stats">
+            <div class="stat">
+              <div class="stat-value" id="currentQuestion">1</div>
+              <div class="stat-label" id="currentLabel">السؤال الحالي</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="score">0</div>
+              <div class="stat-label" id="scoreLabel">النقاط</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="streak">0</div>
+              <div class="stat-label" id="streakLabel">التوالي</div>
+            </div>
+            <div class="timer-container">
+              <i class="fas fa-clock"></i>
+              <div class="timer-value" id="timer">10</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-container">
+          <div id="question">7 × 8 = ?</div>
+        </div>
+
+        <div class="answer-container" id="answerOptions">
+          <!-- سيتم توليد الخيارات ديناميكياً بواسطة الجافاسكريبت -->
+        </div>
+
+        <div class="input-answer" id="inputAnswer">
+          <input type="number" id="answerInput" placeholder="أدخل الإجابة" />
+          <button class="check-btn" onclick="checkAnswer()">
+            <i class="fas fa-check"></i> <span id="checkLabel">تحقق</span>
+          </button>
+        </div>
+
+        <div class="buttons">
+          <button class="back-btn" onclick="showCategories()">
+            <i class="fas fa-arrow-left"></i> <span id="backLabel">العودة</span>
+          </button>
+          <button
+            class="next-btn"
+            id="nextButton"
+            onclick="nextQuestion()"
+            disabled
+          >
+            <i class="fas fa-arrow-right"></i>
+            <span id="nextLabel">التالي</span>
+          </button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+      </div>
+
+      <div class="celebration" id="celebration"></div>
+
+      <div class="error-panel" id="errorPanel">
+        <div class="error-content">
+          <h2 id="errorTitle">لقد أخطأت!</h2>
+          <p id="errorMessage">
+            الإجابة الصحيحة هي: <span id="correctAnswer"></span>
+          </p>
+          <p>سوف تبدأ المرحلة من جديد</p>
+          <button
+            class="check-btn"
+            onclick="restartCategory()"
+            style="padding: 12px 25px; font-size: 1.2rem"
+          >
+            <i class="fas fa-redo"></i> ابدأ من جديد
+          </button>
+        </div>
+      </div>
+
+      <div class="strategies-section">
+  <div class="strategies-header">
+    <h2 id="strategiesTitle">استراتيجيات حل المسائل الرياضية</h2>
+    <p id="strategiesDesc">تعلم أفضل الطرق لحل المسائل الرياضية بفعالية وسهولة</p>
+  </div>
+
+  <div class="strategies-container">
+
+    <!-- استراتيجية الجمع -->
+    <div class="strategy" onclick="toggleStrategy(this)">
+      <h3 id="addStrategy"><i class="fas fa-plus-circle"></i> استراتيجية حل مسائل الجمع</h3>
+      <div class="strategy-content">
+        <p id="addStrategyInfo">الجمع هو عملية رياضية أساسية تستخدم لتجميع الأشياء معاً.</p>
+        <ul>
+          <li id="addS1">استخدام العد التصاعدي</li>
+          <li id="addS2">التجميع: اجمع العشرات ثم الآحاد</li>
+          <li id="addS3">استخدام خط الأعداد</li>
+          <li id="addS4">التفكيك: فكك الأعداد</li>
+        </ul>
+        <div class="example">
+          <span class="example-title" id="addExampleTitle">مثال:</span>
+          <p id="addExample1">حل المسألة: 37 + 25</p>
+          <p id="addExample2">الحل: 62</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- استراتيجية الطرح -->
+    <div class="strategy" onclick="toggleStrategy(this)">
+      <h3 id="subStrategy"><i class="fas fa-minus-circle"></i> استراتيجية حل مسائل الطرح</h3>
+      <div class="strategy-content">
+        <p id="subStrategyInfo">الطرح هو إيجاد الفرق بين عددين.</p>
+        <ul>
+          <li id="subS1">استخدام العد التنازلي</li>
+          <li id="subS2">التفكيك</li>
+          <li id="subS3">التعويض</li>
+          <li id="subS4">الاستعارة</li>
+        </ul>
+        <div class="example">
+          <span class="example-title" id="subExampleTitle">مثال:</span>
+          <p id="subExample1">حل المسألة: 52 - 27</p>
+          <p id="subExample2">الحل: 25</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- استراتيجية الضرب -->
+    <div class="strategy" onclick="toggleStrategy(this)">
+      <h3 id="mulStrategy"><i class="fas fa-times-circle"></i> استراتيجية حل مسائل الضرب</h3>
+      <div class="strategy-content">
+        <p id="mulStrategyInfo">الضرب هو تكرار الجمع.</p>
+        <ul>
+          <li id="mulS1">حفظ جدول الضرب</li>
+          <li id="mulS2">استخدام خاصية التوزيع</li>
+          <li id="mulS3">التجميع</li>
+          <li id="mulS4">استخدام الأصفار</li>
+        </ul>
+        <div class="example">
+          <span class="example-title" id="mulExampleTitle">مثال:</span>
+          <p id="mulExample1">حل المسألة: 14 × 6</p>
+          <p id="mulExample2">الحل: 84</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- استراتيجية القسمة -->
+    <div class="strategy" onclick="toggleStrategy(this)">
+      <h3 id="divStrategy"><i class="fas fa-divide"></i> استراتيجية حل مسائل القسمة</h3>
+      <div class="strategy-content">
+        <p id="divStrategyInfo">القسمة هي توزيع عدد بالتساوي.</p>
+        <ul>
+          <li id="divS1">القسمة القصيرة</li>
+          <li id="divS2">التقدير</li>
+          <li id="divS3">الضرب العكسي</li>
+          <li id="divS4">التجزئة</li>
+        </ul>
+        <div class="example">
+          <span class="example-title" id="divExampleTitle">مثال:</span>
+          <p id="divExample1">حل المسألة: 84 ÷ 6</p>
+          <p id="divExample2">الحل: 14</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="rules-section">
+  <section class="math-rules">
+    <h2 class="title" id="rulesTitle">
+      <i class="fas fa-calculator"></i> قواعد الإشارات في الرياضيات
+    </h2>
+
+    <div class="rule-box">
+      <h3 id="addRulesTitle">قواعد الجمع</h3>
+      <ul>
+        <li id="addRule1">الجمع التبادلي: a + b = b + a</li>
+        <li id="addRule2">الجمع التجميعي: (a + b) + c = a + (b + c)</li>
+        <li id="addRule3">المحايد الجمعي: a + 0 = a</li>
+      </ul>
+    </div>
+
+    <div class="rule-box">
+      <h3 id="subRulesTitle">قواعد الطرح</h3>
+      <ul>
+        <li id="subRule1">الطرح ليس تبادلياً: a - b ≠ b - a</li>
+        <li id="subRule2">الطرح ليس تجميعياً: (a - b) - c ≠ a - (b - c)</li>
+        <li id="subRule3">الطرح من الصفر: 0 - a = -a</li>
+      </ul>
+    </div>
+
+    <div class="rule-box">
+      <h3 id="mulRulesTitle">قواعد الضرب</h3>
+      <ul>
+        <li id="mulRule1">الضرب التبادلي: a × b = b × a</li>
+        <li id="mulRule2">الضرب التجميعي: (a × b) × c = a × (b × c)</li>
+        <li id="mulRule3">توزيع الضرب على الجمع: a(b + c) = ab + ac</li>
+        <li id="mulRule4">المحايد الضربي: a × 1 = a</li>
+      </ul>
+    </div>
+
+    <div class="rule-box">
+      <h3 id="divRulesTitle">قواعد القسمة</h3>
+      <ul>
+        <li id="divRule1">القسمة على الواحد: a ÷ 1 = a</li>
+        <li id="divRule2">القسمة على الصفر غير معرّفة</li>
+        <li id="divRule3">توزيع القسمة على الجمع: (a + b) ÷ c = (a ÷ c) + (b ÷ c)</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+          </section>  
+        </div>
+      </div>
+    </div>
+
+    <script src="JavaScript/javaS.js"></script>
+  </body>
+</html>
